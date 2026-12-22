@@ -1,0 +1,8 @@
+# Kept out of the deploy: the page's working files and the kit.
+page-brief.*
+brief.*
+page-note.md
+_raw/
+.claude/
+.akeo-kit/
+.env*
