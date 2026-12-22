@@ -689,15 +689,6 @@ html.lightsec #services .who p{color:#4a4038}
 /* Uniform body text (2026-12-21): every body paragraph 16px, line-height 1.6 */
 .lead,.hero-row p,.meet .meet-head p,.about .about-head>p,#kontakt .contact-head p,.result .copy,.fa-item p,.who p,.slide .cap p:first-child+p:not(:last-child),.gcard p{font-size:16px;line-height:1.6}
 .fa-item.on p,.case-head p,.qs p,.contact>p,.contact-grid .gcard p{font-size:16px;line-height:1.6}
-/* Grid overlay: page margins + the 12 column grid (24px gutters). Toggle with the Grid button at the bottom, key G or ?grid. Remembered per browser. (2026-12-22) */
-#gridBtn{position:fixed;left:18px;bottom:18px;z-index:120;font:400 13px/1 var(--sans);letter-spacing:.01em;color:#cfc7bd;padding:11px 18px;border-radius:999px;cursor:pointer;background:rgba(20,16,12,.78);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .25s,color .25s,box-shadow .25s}
-#gridBtn:hover{color:#fff}
-#gridBtn[aria-pressed=true]{color:#fff;background:rgba(60,48,38,.85);box-shadow:inset 0 0 0 1px rgba(255,90,110,.6)}
-#gridOv{display:none;pointer-events:none}
-.show-grid #gridOv{display:grid;position:fixed;inset:0;z-index:110;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:0 var(--pad);
-  background:linear-gradient(90deg,rgba(80,160,255,.12) var(--pad),transparent var(--pad),transparent calc(100% - var(--pad)),rgba(80,160,255,.12) calc(100% - var(--pad)))}
-.show-grid #gridOv i{background:rgba(255,70,90,.07);border-left:1px solid rgba(255,70,90,.35);border-right:1px solid rgba(255,70,90,.35)}
-.show-grid #gridOv b{position:fixed;top:92px;font:500 10px/1 var(--sans);color:#7fb6ff;background:rgba(0,0,0,.6);padding:3px 5px;border-radius:3px}
 /* Projects: visionOS-style gallery after the v2 site (2026-12-22). Glass cards in a soft arc, on the page background */
 .vg-zone{position:relative;isolation:isolate;height:100svh;min-height:660px;display:flex;flex-direction:column;overflow:hidden}
 .vg-zone>.case-head{position:relative;z-index:1}
@@ -790,7 +781,6 @@ html.lightsec #services .who p{color:#4a4038}
 </style>
 </head>
 <body>
-<div id="gridOv" aria-hidden="true"></div><button type="button" id="gridBtn" aria-pressed="false">Grid</button>
 
 <div id="glow" aria-hidden="true"></div><div id="lightBg" aria-hidden="true"></div>
 <div id="pre" aria-hidden="true"><div class="pl"><img src="assets/logos/cosociety.svg" alt=""></div></div>
@@ -1244,19 +1234,6 @@ html.lightsec #services .who p{color:#4a4038}
   addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ frame(); ticking=false; }); } },{passive:true});
   addEventListener('resize',frame); frame();
 
-  // (design overlay removed for launch 2026-12-21; the backup source/index-v35-before-launch-cleanup.html has it)
-  // Grid overlay toggle (button, key G, ?grid; remembered per browser)
-  (function(){
-    var ov=document.getElementById('gridOv'), btn=document.getElementById('gridBtn');
-    for(var i=0;i<12;i++) ov.appendChild(document.createElement('i'));
-    var lab=document.createElement('b'); ov.appendChild(lab);
-    function draw(){ var padPx=parseFloat(getComputedStyle(ov).paddingLeft)||0; lab.style.left=(padPx+4)+'px'; lab.textContent='margin '+Math.round(padPx)+'px · 12 columns · gutter 24px'; }
-    function set(on){ doc.classList.toggle('show-grid',on); btn.setAttribute('aria-pressed',on); btn.textContent=on?'Hide grid':'Grid'; try{ localStorage.setItem('cs-grid',on?'1':''); }catch(e){} draw(); }
-    btn.addEventListener('click',function(){ set(!doc.classList.contains('show-grid')); });
-    addEventListener('keydown',function(e){ if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)||e.metaKey||e.ctrlKey||e.altKey) return; if(e.key==='g'||e.key==='G') set(!doc.classList.contains('show-grid')); });
-    addEventListener('resize',draw);
-    var on=/[?&]grid\b/.test(location.search); try{ on=on||localStorage.getItem('cs-grid')==='1'; }catch(e){} set(on);
-  })();
   // Page light: a soft warm glow behind everything follows the cursor slowly, and drifts on its own when the cursor is away
   var glow=document.getElementById('glow'), gx=.72, gy=.6, tx=.72, ty=.6, mouseIn=false, t0=performance.now();
   addEventListener('mousemove',function(e){ tx=e.clientX/innerWidth; ty=e.clientY/innerHeight; mouseIn=true; });
