@@ -856,6 +856,24 @@ h2 .ch{-webkit-text-fill-color:transparent;-webkit-background-clip:text;backgrou
 .who p,html.lightsec #services .who p{min-height:calc(2lh + 10px + clamp(18px,1.6vw,28px))} /* room for two lines, so the four titles sit level */
 .who article{container-type:inline-size}
 .who h3,html.lightsec #services .who h3{white-space:nowrap;font-size:min(clamp(30px,2.6vw,46px),calc((100cqi - 2 * clamp(18px,1.6vw,28px)) / 8.4))}
+
+/* Gallery entrance (2026-12-22): when the gallery scrolls into view the cards rise in from the centre outwards,
+   the photos settle from a slight zoom, then the card text, the Step inside button and the indicator follow.
+   .ent is on only during the entrance, so the delays never slow down switching projects later. */
+@media (prefers-reduced-motion:no-preference){
+  .js .vgal.rv{transform:none}
+  .js .vgal.ent .vg-card{transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .6s cubic-bezier(.22,1,.36,1),filter .6s cubic-bezier(.22,1,.36,1),translate 1.3s cubic-bezier(.22,1,.36,1) calc(var(--a,0) * .14s),scale 1.3s cubic-bezier(.22,1,.36,1) calc(var(--a,0) * .14s)}
+  .js .vgal:not(.in) .vg-card{translate:0 90px;scale:.94}
+  .js .vgal.ent .vg-card .im img{transition:scale 1.9s cubic-bezier(.22,1,.36,1) calc(var(--a,0) * .14s)}
+  .js .vgal:not(.in) .vg-card .im img{scale:1.16}
+  .js .vgal.ent .vg-card .info>*{transition:opacity .8s ease calc(.6s + var(--k,0) * .1s),translate 1s cubic-bezier(.22,1,.36,1) calc(.6s + var(--k,0) * .1s)}
+  .js .vgal:not(.in) .vg-card .info>*{opacity:0;translate:0 16px}
+  .js .vgal .vg-card .info>p{--k:1} .js .vgal .vg-card .info>dl{--k:2}
+  .js .vgal.ent .vg-card .vg-ctl{transition:opacity .7s ease 1s}
+  .js .vgal:not(.in) .vg-card .vg-ctl{opacity:0}
+  .js .vgal.ent .vg-bar{transition:opacity .8s ease 1.1s}
+  .js .vgal:not(.in) .vg-bar{opacity:0}
+}
 </style>
 </head>
 <body>
@@ -1438,6 +1456,8 @@ h2 .ch{-webkit-text-fill-color:transparent;-webkit-background-clip:text;backgrou
   // Projects gallery (v2 visionOS style, 2026-12-22): 4 projects doubled to 8 cards in a soft 3D arc; click a side card, swipe, dots or arrow keys
   (function(){
     var track=document.getElementById('vgTrack'), dots=document.getElementById('vgDots'), gal=document.getElementById('vgal');
+    // entrance: delays apply only until the cards have arrived
+    if(!gal.classList.contains('in')){ gal.classList.add('ent'); new MutationObserver(function(ms,o){ if(gal.classList.contains('in')){ o.disconnect(); setTimeout(function(){ gal.classList.remove('ent'); },2600); } }).observe(gal,{attributes:true,attributeFilter:['class']}); }
     var n=track.children.length/2, orig=[].slice.call(track.children,0,n);
     var cards=[].slice.call(track.children), m=cards.length, cur=0;
     cards.forEach(function(c,k){ c.dataset.k=k; });
@@ -1447,7 +1467,7 @@ h2 .ch{-webkit-text-fill-color:transparent;-webkit-background-clip:text;backgrou
       cards.forEach(function(c,k){ var off=((k-cur)%m+m)%m; if(off>m/2) off-=m; var a=Math.abs(off), sg=Math.sign(off);
         var x=a===0?0:sg*(a===1?(narrow?.78:.66):(narrow?1.3:1.08)), ry=a===0?0:-sg*(a===1?26:34), sc=a===0?1:a===1?.84:.7, z=a===0?0:-a*120;
         c.style.transform='translateX(calc(var(--cw) * '+x+')) translateZ('+z+'px) rotateY('+ry+'deg) scale('+sc+')';
-        c.style.opacity=(a>2||(narrow&&a>1))?0:a===2?.55:1; c.style.zIndex=10-a; c.style.filter=a?'brightness('+(a===1?.8:.6)+')':'none';
+        c.style.opacity=(a>2||(narrow&&a>1))?0:a===2?.55:1; c.style.zIndex=10-a; c.style.setProperty('--a',a); c.style.filter=a?'brightness('+(a===1?.8:.6)+')':'none';
         c.style.pointerEvents=a>2?'none':'auto'; c.classList.toggle('on',a===0); c.dataset.side=a===0?'':(sg<0?'l':'r'); c.setAttribute('aria-hidden',a!==0);
         c.querySelectorAll('a').forEach(function(l){ l.tabIndex=a===0?0:-1; }); });
       var i=cur%n;
