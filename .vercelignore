@@ -1,0 +1,5 @@
+# Only site/ is served; keep the source material and notes out of the deploy.
+source/
+project-notes.md
+.claude/
+.env*
