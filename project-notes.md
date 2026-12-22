@@ -179,3 +179,4 @@ Status: deployed 2026-12-18 (not submitted to Sicario, by design)
 - Services cards: blur band reduced from 60% to 34% of the card and from 16px to 8px blur (2026-12-22).
 - Footer wordmark rebuilt after stellarmanagement.com: links above, solid full-width cream wordmark below with its bottom cut off, letters rise in one by one when the footer comes into view; old cursor light removed (2026-12-22).
 - Footer wordmark: faint dark fill and cursor-following light restored from the previous footer, on top of the new layout and rising letters (2026-12-22).
+- Services card titles: one line at every width (size follows card width, max 46px, min 30px) and level across cards (descriptions reserve two lines) (2026-12-22).
