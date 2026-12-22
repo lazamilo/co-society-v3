@@ -821,7 +821,8 @@ html.lightsec #services .who p{color:#4a4038}
 h2 .ch{-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:no-repeat;
   background-image:radial-gradient(360px 260px at var(--hx,-999px) var(--hy,-999px),rgba(255,252,246,var(--tls,0)) 0%,rgba(255,240,224,calc(var(--tls,0)*.55)) 38%,rgba(255,240,224,0) 72%),linear-gradient(color-mix(in srgb,currentColor 68%,transparent),color-mix(in srgb,currentColor 68%,transparent));
   background-size:var(--hw,100%) var(--hh,100%),100% 100%;background-position:var(--ox,0) var(--oy,0),0 0}
-html.lightsec h2 .ch{background-image:linear-gradient(currentColor,currentColor)}
+/* cream-section titles keep their plain text colour: a painted gradient there does not follow the light-to-dark colour fade and can stay invisible (2026-12-22) */
+#included h2 .ch,#services h2 .ch,html.lightsec h2 .ch{-webkit-text-fill-color:currentColor;background:none}
 .qs blockquote p:first-child{background-image:radial-gradient(380px 260px at var(--lx,50%) var(--ly,-200px),rgba(255,255,255,var(--ls,0)) 0%,rgba(255,240,228,calc(var(--ls,0)*.6)) 38%,rgba(255,240,228,0) 72%),linear-gradient(100deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.7) 28%,rgba(255,255,255,.82) 50%,rgba(255,255,255,.66) 72%,rgba(255,255,255,.5) 100%)}
 /* #17 booking panel: flat surface, light follows the cursor */
 .sched{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.03));border-radius:var(--r-card)}
