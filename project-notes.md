@@ -177,3 +177,4 @@ Status: deployed 2026-12-18 (not submitted to Sicario, by design)
 - Gallery arrow cursor: pop, spin and press shrink replaced by plain fades; side changes cross-fade the two arrows (2026-12-22).
 - What you get heading could stay invisible on cream: the title light painted letters with a currentColor gradient that did not follow the light-to-dark colour fade. Titles in #included and #services (cream sections) now skip the title light (2026-12-22).
 - Services cards: blur band reduced from 60% to 34% of the card and from 16px to 8px blur (2026-12-22).
+- Footer wordmark rebuilt after stellarmanagement.com: links above, solid full-width cream wordmark below with its bottom cut off, letters rise in one by one when the footer comes into view; old cursor light removed (2026-12-22).
