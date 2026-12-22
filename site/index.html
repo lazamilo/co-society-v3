@@ -834,11 +834,10 @@ html.lightsec h2 .ch{background-image:linear-gradient(currentColor,currentColor)
 @media (hover:hover) and (pointer:fine){.vg-card[data-side=l],.vg-card[data-side=r]{cursor:none}}
 #vgCur{position:fixed;left:0;top:0;z-index:90;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;border-radius:50%;display:grid;place-items:center;color:#fff;
   background:rgba(20,16,12,.5);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 10px 30px -10px rgba(0,0,0,.6);
-  opacity:0;scale:.3;transition:opacity .3s ease,scale .45s cubic-bezier(.34,1.56,.64,1)}
-#vgCur.on{opacity:1;scale:1}
-#vgCur svg{width:20px;height:20px;transition:rotate .5s cubic-bezier(.65,0,.35,1)}
-#vgCur.l svg{rotate:180deg}
-#vgCur.press{scale:.86;transition-duration:.15s}
+  opacity:0;transition:opacity .45s ease}
+#vgCur.on{opacity:1}
+#vgCur svg{grid-area:1/1;width:20px;height:20px;transition:opacity .35s ease}
+#vgCur .al{opacity:0}#vgCur.l .al{opacity:1}#vgCur.l .ar{opacity:0}
 </style>
 </head>
 <body>
@@ -1449,7 +1448,8 @@ html.lightsec h2 .ch{background-image:linear-gradient(currentColor,currentColor)
   // Animated arrow cursor for the gallery's side cards: follows with a slight lag, pops in, turns to point the way the gallery will move
   (function(){ if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return; var track=document.getElementById('vgTrack'); if(!track) return;
     var cur=document.createElement('div'); cur.id='vgCur'; cur.setAttribute('aria-hidden','true');
-    cur.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg>'; document.body.appendChild(cur);
+    var A='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="';
+    cur.innerHTML=A+'ar"><path d="M2 8h12M9 3l5 5-5 5"/></svg>'+A+'al"><path d="M14 8H2M7 3 2 8l5 5"/></svg>'; document.body.appendChild(cur);
     var x=0,y=0,tx=0,ty=0,run=false,shown=false;
     function step(){ var k=reduce?1:.28; x+=(tx-x)*k; y+=(ty-y)*k; cur.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
       if(Math.abs(tx-x)+Math.abs(ty-y)>.3) requestAnimationFrame(step); else run=false; }
@@ -1458,7 +1458,6 @@ html.lightsec h2 .ch{background-image:linear-gradient(currentColor,currentColor)
       if(!run){ run=true; requestAnimationFrame(step); } }
     track.addEventListener('pointermove',upd); track.addEventListener('pointerover',upd);
     track.addEventListener('pointerleave',function(){ shown=false; cur.classList.remove('on'); });
-    track.addEventListener('pointerdown',function(){ cur.classList.add('press'); }); addEventListener('pointerup',function(){ cur.classList.remove('press'); });
     track.addEventListener('click',function(){ setTimeout(function(){ var el=document.elementFromPoint(tx,ty), c=el&&el.closest('.vg-card'), side=c&&c.dataset.side;
       if(side){ cur.classList.add('on'); cur.classList.toggle('l',side==='l'); } else cur.classList.remove('on'); },60); });
   })();

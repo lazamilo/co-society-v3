@@ -174,3 +174,4 @@ Status: deployed 2026-12-18 (not submitted to Sicario, by design)
   gallery cards 30% larger, 10px corners, outline light, arrow cursors on side cards, no type label, Location/Delivered on one row, site pill "Step inside" with an up-right arrow;
   light on every h2 letter (each letter paints its slice of one cursor light) and a stronger quote light; booking panel flat; calendar equal gaps; footer logotype light stronger.
 - Gallery arrow cursor is now an animated element (#vgCur), not a CSS cursor: pops in with a slight overshoot, follows with a small lag, turns 180deg between left and right, shrinks on press, fades out over the centre card (2026-12-22). Mouse/trackpad only.
+- Gallery arrow cursor: pop, spin and press shrink replaced by plain fades; side changes cross-fade the two arrows (2026-12-22).
