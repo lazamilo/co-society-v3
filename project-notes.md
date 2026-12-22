@@ -167,3 +167,9 @@ Status: deployed 2026-12-18 (not submitted to Sicario, by design)
 - Booking panel narrowed to grid columns 3-10 on desktop (2026-12-22); edges verified on column 3 left / column 10 right at 1440px. At 1440 the facts and the day title wrap to two lines.
 - Footer logotype (.foot .mark) mask now uses the logo SVG embedded as a data URI instead of url(assets/logos/cosociety.svg) (2026-12-22). Opened straight from disk (file://) the browser blocked the external SVG as a mask (CORS), so the big logotype was invisible in local previews; the footer markup and CSS were otherwise unchanged. Backup: source/index-v42-before-inline-footer-mark.html.
 - Grid overlay and its Grid button removed (2026-12-22). Backup: source/index-v43-before-grid-removed.html.
+- Pastel round 1 (2026-12-22), canvas 37x9m1d4, 19 comments. Backup: source/index-v44-before-pastel-round1.html.
+  Loader is a plain fade; menu, calculator, booking panel and gallery cards get a cursor-following fill light; statement larger;
+  gallery moved up under the statement in place of the two pictures (testimonials stay in their own #quotes section);
+  calculator one tone with gradient dividers and 13px subtext; What you get heading centred; services text over the picture with a blurred gradient, bigger titles;
+  gallery cards 30% larger, 10px corners, outline light, arrow cursors on side cards, no type label, Location/Delivered on one row, site pill "Step inside" with an up-right arrow;
+  light on every h2 letter (each letter paints its slice of one cursor light) and a stronger quote light; booking panel flat; calendar equal gaps; footer logotype light stronger.
