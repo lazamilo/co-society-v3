@@ -176,3 +176,4 @@ Status: deployed 2026-12-18 (not submitted to Sicario, by design)
 - Gallery arrow cursor is now an animated element (#vgCur), not a CSS cursor: pops in with a slight overshoot, follows with a small lag, turns 180deg between left and right, shrinks on press, fades out over the centre card (2026-12-22). Mouse/trackpad only.
 - Gallery arrow cursor: pop, spin and press shrink replaced by plain fades; side changes cross-fade the two arrows (2026-12-22).
 - What you get heading could stay invisible on cream: the title light painted letters with a currentColor gradient that did not follow the light-to-dark colour fade. Titles in #included and #services (cream sections) now skip the title light (2026-12-22).
+- Services cards: blur band reduced from 60% to 34% of the card and from 16px to 8px blur (2026-12-22).
