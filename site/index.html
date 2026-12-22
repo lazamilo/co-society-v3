@@ -812,8 +812,6 @@ html.lightsec #services .who p{color:#4a4038}
 .vg-card>.bring{inset:0;z-index:3;background:radial-gradient(300px 200px at var(--mx,50%) var(--my,50%),rgba(255,255,255,calc(var(--ms,0)*.9)) 0%,rgba(255,248,238,calc(var(--ms,0)*.3)) 40%,rgba(255,255,255,0) 75%)}
 .vg-card dl{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline}
 .vg-card dd{margin:0 18px 0 0}
-.vg-card[data-side=l]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Ccircle cx='28' cy='28' r='27' fill='rgba(20,16,12,.55)' stroke='rgba(255,255,255,.55)'/%3E%3Cpath d='M32 20l-8 8 8 8' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 28 28,w-resize}
-.vg-card[data-side=r]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Ccircle cx='28' cy='28' r='27' fill='rgba(20,16,12,.55)' stroke='rgba(255,255,255,.55)'/%3E%3Cpath d='M24 20l8 8-8 8' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 28 28,e-resize}
 /* #11 Step inside: the site's own pill, arrow pointing up and out */
 .vg-card .vg-ctl .pill{gap:18px;padding:13px 20px 13px 22px;font-size:14px}
 /* #15 gallery now sits right under the opening statement */
@@ -832,6 +830,15 @@ html.lightsec h2 .ch{background-image:linear-gradient(currentColor,currentColor)
 .cal button{max-width:none;max-height:none;width:100%}
 /* #19 footer logotype: stronger light */
 .foot .mark .lit{background:radial-gradient(34vw circle at var(--lx,50%) var(--ly,50%),rgba(255,236,220,.26),rgba(255,236,220,.1) 45%,rgba(255,236,220,0) 78%)}
+/* animated arrow cursor over the side gallery cards (2026-12-22): eases in, turns between left and right, eases out */
+@media (hover:hover) and (pointer:fine){.vg-card[data-side=l],.vg-card[data-side=r]{cursor:none}}
+#vgCur{position:fixed;left:0;top:0;z-index:90;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:rgba(20,16,12,.5);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 10px 30px -10px rgba(0,0,0,.6);
+  opacity:0;scale:.3;transition:opacity .3s ease,scale .45s cubic-bezier(.34,1.56,.64,1)}
+#vgCur.on{opacity:1;scale:1}
+#vgCur svg{width:20px;height:20px;transition:rotate .5s cubic-bezier(.65,0,.35,1)}
+#vgCur.l svg{rotate:180deg}
+#vgCur.press{scale:.86;transition-duration:.15s}
 </style>
 </head>
 <body>
@@ -1439,6 +1446,22 @@ html.lightsec h2 .ch{background-image:linear-gradient(currentColor,currentColor)
     addEventListener('resize',place); place();
   })();
 
+  // Animated arrow cursor for the gallery's side cards: follows with a slight lag, pops in, turns to point the way the gallery will move
+  (function(){ if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return; var track=document.getElementById('vgTrack'); if(!track) return;
+    var cur=document.createElement('div'); cur.id='vgCur'; cur.setAttribute('aria-hidden','true');
+    cur.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg>'; document.body.appendChild(cur);
+    var x=0,y=0,tx=0,ty=0,run=false,shown=false;
+    function step(){ var k=reduce?1:.28; x+=(tx-x)*k; y+=(ty-y)*k; cur.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+      if(Math.abs(tx-x)+Math.abs(ty-y)>.3) requestAnimationFrame(step); else run=false; }
+    function upd(e){ var c=e.target.closest&&e.target.closest('.vg-card'), side=c&&c.dataset.side; tx=e.clientX; ty=e.clientY;
+      if(side){ if(!shown){ x=tx; y=ty; } shown=true; cur.classList.add('on'); cur.classList.toggle('l',side==='l'); } else { shown=false; cur.classList.remove('on'); }
+      if(!run){ run=true; requestAnimationFrame(step); } }
+    track.addEventListener('pointermove',upd); track.addEventListener('pointerover',upd);
+    track.addEventListener('pointerleave',function(){ shown=false; cur.classList.remove('on'); });
+    track.addEventListener('pointerdown',function(){ cur.classList.add('press'); }); addEventListener('pointerup',function(){ cur.classList.remove('press'); });
+    track.addEventListener('click',function(){ setTimeout(function(){ var el=document.elementFromPoint(tx,ty), c=el&&el.closest('.vg-card'), side=c&&c.dataset.side;
+      if(side){ cur.classList.add('on'); cur.classList.toggle('l',side==='l'); } else cur.classList.remove('on'); },60); });
+  })();
   // Booking calendar (2026-12-22, after v2): weekdays from tomorrow to six weeks ahead; pick a day, pick a time, Confirm opens an email to sales
   (function(){
     var $=function(id){ return document.getElementById(id); };
