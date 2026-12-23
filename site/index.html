@@ -14,6 +14,7 @@
 <style>
 /* Brand guide fonts, self-hosted (SIL Open Font License, files in assets/fonts) */
 @font-face{font-family:'Denton';src:url(assets/fonts/denton-italic-test.ttf) format('truetype');font-weight:100 900;font-stretch:30% 100%;font-style:normal;font-display:swap} /* Denton Test italic variable, Peregrin Studio trial (2026-12-23) */
+@font-face{font-family:'Denton';src:url(assets/fonts/newsreader-italic-subset.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+21-2B,U+2F,U+3A-40,U+5B-60,U+7B-7E,U+2013-2014,U+2018-201A,U+201C-201E,U+2026,U+2030,U+2032-2033,U+2039-203A,U+20AC} /* Newsreader italic (Google Fonts, OFL) fills the punctuation and euro sign the Denton trial lacks (2026-12-23) */
 @font-face{font-family:'Belleza';src:url(assets/fonts/belleza-regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Google Sans Flex';src:url(assets/fonts/google-sans-flex.woff2) format('woff2');font-weight:300 500;font-style:normal;font-display:swap}
 :root{
@@ -567,8 +568,8 @@ body{background:transparent}
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--spy),transform .8s var(--spy);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
 .js .rv.tx,.js .rv.tx.in{opacity:1;transform:none}
-.tx .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .16em .14em;margin:0 -.16em -.14em} /* wider side room so italic overhangs (Denton f) are not clipped (2026-12-23) */
-.tx .ch{display:inline-block;transform:translateY(110%);transition:transform .8s var(--spy);will-change:transform}
+.tx .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.2em .32em .3em;margin:-.2em -.32em -.3em} /* room on every side (net zero via negative margins) so no letter is clipped: Denton italic f, accents, descenders (2026-12-23) */
+.tx .ch{display:inline-block;transform:translateY(150%);transition:transform .8s var(--spy);will-change:transform}
 .tx.in .ch{transform:none}
 .tx .ln{opacity:0;transition:opacity .8s var(--spy)}
 .tx.in .ln{opacity:1}
@@ -830,7 +831,7 @@ html.lightsec #services .who p{color:#4a4038}
 #manifest{padding-bottom:0}
 #case{padding-top:clamp(40px,5vw,80px)}
 /* #16 light on all titles, stronger */
-h2 .ch{padding:0 .14em;margin:0 -.14em;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:no-repeat;
+h2 .ch{padding:.2em .3em .3em;margin:-.2em -.3em -.3em;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:no-repeat;
   background-image:radial-gradient(360px 260px at var(--hx,-999px) var(--hy,-999px),rgba(255,252,246,var(--tls,0)) 0%,rgba(255,240,224,calc(var(--tls,0)*.55)) 38%,rgba(255,240,224,0) 72%),linear-gradient(color-mix(in srgb,currentColor 68%,transparent),color-mix(in srgb,currentColor 68%,transparent));
   background-size:var(--hw,100%) var(--hh,100%),100% 100%;background-position:var(--ox,0) var(--oy,0),0 0}
 /* cream-section titles keep their plain text colour: a painted gradient there does not follow the light-to-dark colour fade and can stay invisible (2026-12-22) */

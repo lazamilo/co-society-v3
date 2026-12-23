@@ -198,3 +198,5 @@ Status: deployed 2026-12-18 (not submitted to Sicario, by design)
 - Footer wordmark: top 75% shows (bottom margin -4.85% of width) (2026-12-23).
 - Footer wordmark: top 67% shows (bottom margin -6.4% of width) (2026-12-23).
 - Founder photo + quote moved out of About into its own section #founder, between #services and #quotes (mid-page); About keeps heading, text and facts (2026-12-23).
+- Letter clipping: animated word masks get .2em/.32em/.3em room (net zero) and title-light letters .2em/.3em/.3em; letters start 150% low. Audit of all 385 animated letters at 2000, 1440 and 375px: none cut, none peeking before reveal (2026-12-23).
+- Denton trial gaps filled by Newsreader italic (Google Fonts, OFL): assets/fonts/newsreader-italic-subset.woff2 (25 KB, punctuation + euro sign only) as a second 'Denton' face with a unicode-range, so & ' ’ ? : ( ) quotes, dashes and € no longer fall back to upright Belleza (2026-12-23).
