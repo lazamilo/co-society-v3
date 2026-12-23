@@ -193,3 +193,5 @@ Status: deployed 2026-12-18 (not submitted to Sicario, by design)
 - 'Meet your client' Google Sans Flex Medium, 'inside the property.' Denton Thin italic (.mix pair); aria-label added for the line break (2026-12-23).
 - 'Pick a home or office.' Google Sans Flex Medium (kept on one line, .mix .nw), 'Step inside.' Denton Thin italic (2026-12-23).
 - 'Built on 18 years' Google Sans Flex Medium, 'in the premium segment.' Denton Thin italic (.mix pair) (2026-12-23).
+- Removed 'Example data and a fictional project.' note under the unit selector (2026-12-23).
+- Footer wordmark: only the top 60% shows (bottom margin -7.76% of width) (2026-12-23).
