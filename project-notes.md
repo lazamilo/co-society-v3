@@ -195,3 +195,5 @@ Status: deployed 2026-12-18 (not submitted to Sicario, by design)
 - 'Built on 18 years' Google Sans Flex Medium, 'in the premium segment.' Denton Thin italic (.mix pair) (2026-12-23).
 - Removed 'Example data and a fictional project.' note under the unit selector (2026-12-23).
 - Footer wordmark: only the top 60% shows (bottom margin -7.76% of width) (2026-12-23).
+- Footer wordmark: top 75% shows (bottom margin -4.85% of width) (2026-12-23).
+- Footer wordmark: top 67% shows (bottom margin -6.4% of width) (2026-12-23).
