@@ -181,3 +181,4 @@ Status: deployed 2026-12-18 (not submitted to Sicario, by design)
 - Footer wordmark: faint dark fill and cursor-following light restored from the previous footer, on top of the new layout and rising letters (2026-12-22).
 - Services card titles: one line at every width (size follows card width, max 46px, min 30px) and level across cards (descriptions reserve two lines) (2026-12-22).
 - Step inside gallery entrance: cards rise in from the centre outwards, photos settle from a slight zoom, then card text, Step inside button and indicator fade in; delays only during the entrance (.ent) (2026-12-22).
+- Headings font: Belleza replaced by Denton (Peregrin Studio, 'Denton Test' italic variable trial, assets/fonts/denton-italic-test.ttf); Belleza kept as fallback for & ' : ? which the trial file lacks; pushed live with the trial file at the user's request (2026-12-23).

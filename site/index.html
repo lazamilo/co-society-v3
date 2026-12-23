@@ -13,10 +13,11 @@
 <script>(function(d){if(location.search.indexOf('static')<0){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('loading');}})(document.documentElement)</script>
 <style>
 /* Brand guide fonts, self-hosted (SIL Open Font License, files in assets/fonts) */
+@font-face{font-family:'Denton';src:url(assets/fonts/denton-italic-test.ttf) format('truetype');font-weight:100 900;font-stretch:30% 100%;font-style:normal;font-display:swap} /* Denton Test italic variable, Peregrin Studio trial (2026-12-23) */
 @font-face{font-family:'Belleza';src:url(assets/fonts/belleza-regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Google Sans Flex';src:url(assets/fonts/google-sans-flex.woff2) format('woff2');font-weight:300 500;font-style:normal;font-display:swap}
 :root{
-  --serif:'Belleza',Georgia,serif;
+  --serif:'Denton','Belleza',Georgia,serif;
   --sans:'Google Sans Flex',system-ui,sans-serif;
   --espresso:#4d3f31;
   --warm-grey:#dedad6;
