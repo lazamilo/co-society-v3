@@ -133,6 +133,7 @@ p{text-wrap:pretty}
 .hero-copy h1{font-family:var(--sans);font-weight:500;letter-spacing:-.02em}
 .hero-copy h1 .dn{font-family:'Denton',var(--serif);font-weight:100;letter-spacing:0;font-size:1.14em;line-height:.93;margin-left:.14em} /* 1.14em matches Denton Thin's x-height to Google Sans Flex Medium; extra gap after Sell */ /* hero title pair: Google Sans Flex Medium + Denton Thin italic (2026-12-23) */
 @media (max-width:600px){.hero-copy h1 .dn{margin-left:0}} /* title wraps on phones: no indent */
+.mix .nw{white-space:nowrap}
 h2.mix,h3.mix{font-family:var(--sans);font-weight:500;letter-spacing:-.02em}
 .mix .dn.gap{margin-left:.14em}@media (max-width:600px){.mix .dn.gap{margin-left:0}}
 .mix .dn{font-family:'Denton',var(--serif);font-weight:100;letter-spacing:0;font-size:1.14em;line-height:.93} /* same pair as the hero title (2026-12-23) */
@@ -1019,7 +1020,7 @@ h2 .ch{padding:0 .14em;margin:0 -.14em;-webkit-text-fill-color:transparent;-webk
 
 <!-- 06 Who it is for -->
 <section class="sec wrap" id="services">
-  <h2 class="h2 rv">Built for those who <span class="soft">lease &amp; sell property</span>.</h2>
+  <h2 class="h2 rv mix">Built for those who <span class="dn gap">lease &amp; sell property.</span></h2>
   <div class="who">
     <article class="rv"><div class="img"><img src="assets/g-offices.jpg" alt="" loading="lazy"></div><h3>Offices</h3><p>Tenants see their new office before anything is built.</p></article>
     <article class="rv"><div class="img"><img src="assets/g-industrial.jpg" alt="" loading="lazy"></div><h3>Industrial &amp; logistics</h3><p>Show the space, the flows and the location without anyone travelling.</p></article>
@@ -1048,7 +1049,7 @@ h2 .ch{padding:0 .14em;margin:0 -.14em;-webkit-text-fill-color:transparent;-webk
 <!-- 08 The meeting in the model -->
 <section class="dark-sec meet" id="meeting">
   <div class="meet-head wrap">
-    <h2 class="h2 rv">Meet your client<br><span class="soft">inside the property</span>.</h2>
+    <h2 class="h2 rv mix" aria-label="Meet your client inside the property.">Meet your client<br><span class="dn">inside the property.</span></h2>
     <p class="rv">With one click, you and your client step into the same environment, together and in real time. You see each other, you walk through it together, and your client sees their own business in place. It looks like reality, because it is built to be. No app. No installation. Decision makers can be anywhere.</p>
   </div>
   <div class="wrap"><div class="meet-device"><div class="screen"><i class="cam" aria-hidden="true"></i><div class="meet-media"><div class="mtg"><img src="assets/meeting-room.jpg" alt="Live meeting inside the 3D environment, four participants on webcam" loading="lazy"><div class="mtg-panel" aria-hidden="true"><div class="mtg-head"><span>4 participants</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></div><div class="mtg-tile me"><div class="mtg-cam" style="background-image:url(assets/cam-you.jpg);animation-delay:0s"></div><span class="mtg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#5fe05a" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#5fe05a" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span><span class="mtg-name">You</span></div><div class="mtg-tile"><div class="mtg-cam" style="background-image:url(assets/cam-anna.jpg);animation-delay:-1.7s"></div><span class="mtg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#5fe05a" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#5fe05a" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span><span class="mtg-name">Anna</span></div><div class="mtg-tile"><div class="mtg-cam" style="background-image:url(assets/cam-daniel.jpg);animation-delay:-3.4s"></div><span class="mtg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#5fe05a" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#5fe05a" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span><span class="mtg-name">Daniel</span></div><div class="mtg-tile"><div class="mtg-cam" style="background-image:url(assets/cam-sara.jpg);animation-delay:-5.1s"></div><span class="mtg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#5fe05a" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#5fe05a" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span><span class="mtg-name">Sara</span></div></div></div></div></div></div></div>
@@ -1057,7 +1058,7 @@ h2 .ch{padding:0 .14em;margin:0 -.14em;-webkit-text-fill-color:transparent;-webk
 <!-- 09 The unit selector -->
 <section class="sec wrap" id="selector">
   <div class="sel-head">
-    <h2 class="h2 rv">Pick a home or office. <span class="soft">Step inside</span>.</h2>
+    <h2 class="h2 rv mix"><span class="nw">Pick a home or office.</span> <span class="dn">Step inside.</span></h2>
     <p class="lead rv">Buyers see the whole development, filter by size, floor and price, and see what is available right away. One click later they are standing inside the right home or office. We run the selector for you, or you run it yourselves.</p>
   </div>
   <div class="selector rv">
@@ -1103,7 +1104,7 @@ h2 .ch{padding:0 .14em;margin:0 -.14em;-webkit-text-fill-color:transparent;-webk
 <section class="sec wrap" id="about">
   <div class="about">
     <div class="about-head">
-        <h2 class="h2 rv">Built on 18 years in <span class="soft">the premium segment</span>.</h2>
+        <h2 class="h2 rv mix">Built on 18 years <span class="dn gap">in the premium segment.</span></h2>
         <p class="rv">Co. Society was founded in 2021: a Swedish tech company with design and premium at its core. For five years we have worked on one thing, the most innovative and usable platform for selling property, where buyers and sellers finally meet inside a true-to-life version of the space, wherever they are. Behind it is a team of designers, architects, interior designers, filmmakers, 3D artists and developers across Europe.</p>
     </div>
     <div class="portrait rv"><img src="assets/founder.jpg" alt="Mattias Trotzig, Founder and CEO of Co. Society" loading="lazy"></div>

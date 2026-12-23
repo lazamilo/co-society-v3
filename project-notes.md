@@ -189,3 +189,7 @@ Status: deployed 2026-12-18 (not submitted to Sicario, by design)
 - Calculator headings: 'What does a month of vacancy / cost you?' and 'Your property, / empty for one month.' use the .mix pair (Google Sans Flex Medium + Denton Thin italic 1.14em, .gap after the first half); the h3's grey .dim half now matches the first half's colour (2026-12-23).
 - Calculator section heading split moved: 'What does a month' Google Sans Flex, 'of vacancy cost you?' Denton (2026-12-23).
 - 'Everything to lease & sell.' Google Sans Flex Medium, 'In one package.' Denton Thin italic (.mix pair) (2026-12-23).
+- 'Built for those who' Google Sans Flex Medium, 'lease & sell property.' Denton Thin italic (.mix pair) (2026-12-23).
+- 'Meet your client' Google Sans Flex Medium, 'inside the property.' Denton Thin italic (.mix pair); aria-label added for the line break (2026-12-23).
+- 'Pick a home or office.' Google Sans Flex Medium (kept on one line, .mix .nw), 'Step inside.' Denton Thin italic (2026-12-23).
+- 'Built on 18 years' Google Sans Flex Medium, 'in the premium segment.' Denton Thin italic (.mix pair) (2026-12-23).
