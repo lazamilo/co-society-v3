@@ -130,6 +130,12 @@ p{text-wrap:pretty}
 #glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(62vmax circle at var(--gx,72%) var(--gy,60%),rgba(178,136,96,.17) 0%,rgba(150,112,76,.08) 35%,rgba(120,90,60,.025) 60%,rgba(0,0,0,0) 80%),linear-gradient(180deg,#000 0%,#060504 30%,#120e0b 55%,#241c15 78%,#3a2e23 100%)}
 .hero h1{font-size:clamp(44px,5.2vw,100px);line-height:1.04;letter-spacing:-.005em;max-width:none}
 .hero h1 span{color:inherit}
+.hero-copy h1{font-family:var(--sans);font-weight:500;letter-spacing:-.02em}
+.hero-copy h1 .dn{font-family:'Denton',var(--serif);font-weight:100;letter-spacing:0;font-size:1.14em;line-height:.93;margin-left:.14em} /* 1.14em matches Denton Thin's x-height to Google Sans Flex Medium; extra gap after Sell */ /* hero title pair: Google Sans Flex Medium + Denton Thin italic (2026-12-23) */
+@media (max-width:600px){.hero-copy h1 .dn{margin-left:0}} /* title wraps on phones: no indent */
+h2.mix,h3.mix{font-family:var(--sans);font-weight:500;letter-spacing:-.02em}
+.mix .dn.gap{margin-left:.14em}@media (max-width:600px){.mix .dn.gap{margin-left:0}}
+.mix .dn{font-family:'Denton',var(--serif);font-weight:100;letter-spacing:0;font-size:1.14em;line-height:.93} /* same pair as the hero title (2026-12-23) */
 .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-top:34px}
 .hero-row p{max-width:600px;font-size:17px;color:#d9d3cb}
 .hero-actions{display:flex;align-items:center;gap:44px;flex-wrap:wrap}
@@ -142,6 +148,8 @@ p{text-wrap:pretty}
 .split-w{position:absolute;top:50%;transform:translateY(-50%);font-size:clamp(40px,4.9vw,124px);line-height:1.05;white-space:nowrap;z-index:2;will-change:transform,opacity}
 .split-w.l{right:calc(50% + clamp(110px,12.5vw,240px))}
 .split-w.r{left:calc(50% + clamp(110px,12.5vw,240px))}
+.split-w.l{font-family:var(--sans);font-weight:500;letter-spacing:-.02em}
+.split-w.r{font-family:'Denton',var(--serif);font-weight:100} /* hero pair: Google Sans Flex Medium + Denton Thin italic (2026-12-23) */
 @media (max-width:700px){
   .split-w{font-size:clamp(34px,10vw,48px)}
   .split-w.l{right:auto;left:50%;top:calc(50% - 120px - 22px);transform:translate(-50%,-100%)}
@@ -556,7 +564,7 @@ body{background:transparent}
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--spy),transform .8s var(--spy);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
 .js .rv.tx,.js .rv.tx.in{opacity:1;transform:none}
-.tx .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .14em;margin:0 -.04em -.14em}
+.tx .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .16em .14em;margin:0 -.16em -.14em} /* wider side room so italic overhangs (Denton f) are not clipped (2026-12-23) */
 .tx .ch{display:inline-block;transform:translateY(110%);transition:transform .8s var(--spy);will-change:transform}
 .tx.in .ch{transform:none}
 .tx .ln{opacity:0;transition:opacity .8s var(--spy)}
@@ -819,7 +827,7 @@ html.lightsec #services .who p{color:#4a4038}
 #manifest{padding-bottom:0}
 #case{padding-top:clamp(40px,5vw,80px)}
 /* #16 light on all titles, stronger */
-h2 .ch{-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:no-repeat;
+h2 .ch{padding:0 .14em;margin:0 -.14em;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:no-repeat;
   background-image:radial-gradient(360px 260px at var(--hx,-999px) var(--hy,-999px),rgba(255,252,246,var(--tls,0)) 0%,rgba(255,240,224,calc(var(--tls,0)*.55)) 38%,rgba(255,240,224,0) 72%),linear-gradient(color-mix(in srgb,currentColor 68%,transparent),color-mix(in srgb,currentColor 68%,transparent));
   background-size:var(--hw,100%) var(--hh,100%),100% 100%;background-position:var(--ox,0) var(--oy,0),0 0}
 /* cream-section titles keep their plain text colour: a painted gradient there does not follow the light-to-dark colour fade and can stay invisible (2026-12-22) */
@@ -901,7 +909,7 @@ h2 .ch{-webkit-text-fill-color:transparent;-webkit-background-clip:text;backgrou
 <section class="split" id="heroBox" aria-label="Step inside from anywhere">
   <div class="split-pin">
     <div class="hero-copy wrap" id="heroCopy">
-      <h1 class="rv">Lease &amp; Sell <span>before it's ready</span>.</h1>
+      <h1 class="rv">Lease &amp; Sell <span class="dn">before it's ready.</span></h1>
       <div class="hero-row rv">
         <p>Let your clients step inside a true-to-life 3D model of your property and feel the space long before they move in. One partner, one simple process, everything you need to market it.</p>
         <div class="hero-actions">
@@ -944,7 +952,7 @@ h2 .ch{-webkit-text-fill-color:transparent;-webkit-background-clip:text;backgrou
 <section class="dark-sec" id="case">
   <div class="vg-zone">
     <div class="case-head">
-      <h2 class="rv">Step inside &amp;<br><span>see for yourself</span>.</h2>
+      <h2 class="rv mix" aria-label="Step inside &amp; see for yourself.">Step inside &amp;<br><span class="dn">see for yourself.</span></h2>
       <p class="rv">Explore four of our projects. To see the meeting, the AI assistant and everything around it, book a demo.</p>
     </div>
     <div class="vgal rv" id="vgal" role="region" aria-roledescription="carousel" aria-label="Projects" tabindex="0">
@@ -961,10 +969,10 @@ h2 .ch{-webkit-text-fill-color:transparent;-webkit-background-clip:text;backgrou
 
 <!-- The cost of waiting -->
 <section class="sec wrap calc" id="price">
-  <h2 class="h2 rv">What does a month of vacancy <span class="soft">cost you</span>?</h2>
+  <h2 class="h2 rv mix">What does a month <span class="dn gap">of vacancy cost you?</span></h2>
   <div class="bcard vc rv">
     <div class="vin">
-      <h3>Your property, <span class="dim">empty for one month.</span></h3>
+      <h3 class="mix">Your property, <span class="dn gap">empty for one month.</span></h3>
       <div class="rg">
         <header><label for="area">Area</label><output id="areaV" for="area">1 000<small>m²</small></output></header>
         <input id="area" type="range" min="100" max="20000" step="100" value="1000">
@@ -999,7 +1007,7 @@ h2 .ch{-webkit-text-fill-color:transparent;-webkit-background-clip:text;backgrou
     <div class="fa-track">
       <div class="fa-stage wrap">
         <div class="inc-head">
-          <h2 class="h2 rv" id="inc-title">Everything to lease &amp; sell. <span class="soft">In one package</span>.</h2>
+          <h2 class="h2 rv mix" id="inc-title">Everything to lease &amp; sell. <span class="dn gap">In one package.</span></h2>
           <p class="lead rv">We take care of all of it, from the first scan to the signed deal. Nothing new for you to learn, one partner, one delivery.</p>
         </div>
         <ol class="fa-list"><li class="fa-item on" data-i="0"><div class="fa-inline"><img src="assets/t-wood-living.jpg" alt="" loading="lazy"></div><h3>The 3D environment</h3><p>Your property, true to life, in the browser. Furnished and styled for your audience, with several design options.</p><ul class="fa-pts"><li>True-to-life 3D environment</li><li>Furnished &amp; styled interiors</li><li>Several design options</li><li>Information points</li><li>Works on every device, no app</li></ul></li><li class="fa-item" data-i="1"><div class="fa-inline"><img src="assets/g-meet-inside.jpg" alt="" loading="lazy"></div><h3>Meet inside</h3><p>Live meetings on webcam inside the space, and an AI assistant that welcomes every visitor, 24/7.</p><ul class="fa-pts"><li>Live meetings on webcam</li><li>AI assistant, 24/7</li><li>Clone of your own voice &amp; face</li><li>Ready to embed on external sites</li></ul></li><li class="fa-item" data-i="2"><div class="fa-inline"><div class="duo"><img src="assets/g-film-still.jpg" alt="" loading="lazy"><img src="assets/g-environment.jpg" alt="" loading="lazy"></div></div><h3>Images &amp; films</h3><p>Renders and films in every format, straight from the model with Co. Studio.</p><ul class="fa-pts"><li>Images, renders &amp; films</li><li>Every format: print, web, social</li><li>Create more whenever you need, with Co. Studio</li></ul></li><li class="fa-item" data-i="3"><div class="fa-inline"><div class="mock" style="background:url(assets/landing-page.jpg) 50% 0/cover"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>kvarteretlinden.se</span></div><div class="page scroll" style="background-image:url(assets/landing-page.jpg)"></div></div></div></div><h3>Landing page &amp; unit selector</h3><ul class="fa-pts"><li><strong>Landing page</strong> with its own address, in your brand</li><li>Gallery, films &amp; the 3D tour in one place</li><li><strong>Unit selector</strong>: filter by size, floor and price</li><li>See what is available, sold or reserved, in real time</li><li>One click from the selector straight into the home</li><li>Run by us, or by you</li></ul></li><li class="fa-item" data-i="4"><div class="fa-inline"><div class="mock" style="background:url(assets/portal.jpg) 50% 50%/cover"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>portal.cosociety.co</span></div><div class="page" style="background-image:url(assets/portal.jpg)"></div></div></div></div><h3>Leads &amp; your portal</h3><p>Every interested visitor becomes a traceable lead. Follow it all in your own portal.</p><ul class="fa-pts"><li>Traceable leads</li><li>Analytics: visits, time, meetings</li><li>Client portal in your own brand</li><li>Updates when the project changes</li><li>Support &amp; onboarding</li></ul></li><li class="fa-item" data-i="5"><div class="fa-inline"><img src="assets/g-aerial.jpg" alt="" loading="lazy"></div><h3>Aerial view &amp; location</h3><p>Start from above, with information points on the area, the location and how to get there.</p><ul class="fa-pts"><li>Aerial view of the area</li><li>Information points on location &amp; transport</li><li>Your property in its real surroundings</li></ul></li></ol>

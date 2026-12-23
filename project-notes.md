@@ -182,3 +182,10 @@ Status: deployed 2026-12-18 (not submitted to Sicario, by design)
 - Services card titles: one line at every width (size follows card width, max 46px, min 30px) and level across cards (descriptions reserve two lines) (2026-12-22).
 - Step inside gallery entrance: cards rise in from the centre outwards, photos settle from a slight zoom, then card text, Step inside button and indicator fade in; delays only during the entrance (.ent) (2026-12-22).
 - Headings font: Belleza replaced by Denton (Peregrin Studio, 'Denton Test' italic variable trial, assets/fonts/denton-italic-test.ttf); Belleza kept as fallback for & ' : ? which the trial file lacks; pushed live with the trial file at the user's request (2026-12-23).
+- Hero pair: 'Step inside' in Google Sans Flex Medium (500), 'from anywhere' in Denton Thin italic (100) (2026-12-23).
+- Hero title: 'Lease & Sell' in Google Sans Flex Medium, 'before it's ready.' in Denton Thin italic (span.dn); period moved inside the Denton part (2026-12-23).
+- Hero title: Denton part at 1.14em (matches Google Sans Flex x-height), line-height .93, .14em extra gap after 'Sell' on screens wider than 600px (2026-12-23).
+- 'Step inside & see for yourself.': h2.mix, first line Google Sans Flex Medium, second line Denton Thin italic at 1.14em; letter masks and title-light letters get .14-.16em side room so italic overhangs (Denton f) are no longer cut off on any h2 (2026-12-23).
+- Calculator headings: 'What does a month of vacancy / cost you?' and 'Your property, / empty for one month.' use the .mix pair (Google Sans Flex Medium + Denton Thin italic 1.14em, .gap after the first half); the h3's grey .dim half now matches the first half's colour (2026-12-23).
+- Calculator section heading split moved: 'What does a month' Google Sans Flex, 'of vacancy cost you?' Denton (2026-12-23).
+- 'Everything to lease & sell.' Google Sans Flex Medium, 'In one package.' Denton Thin italic (.mix pair) (2026-12-23).
